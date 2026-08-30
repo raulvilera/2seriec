@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E.E. Profª Wanda Mascagni de Sá – Biologia 2ª Série C</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #eef4fb 0%, #dbe9f7 100%);
+            padding: 30px 20px;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1000px;
+            width: 100%;
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 20px 40px rgba(0, 10, 30, 0.15);
+            padding: 30px 35px;
+        }
+
+        .school-header {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #0b2b4b;
+            letter-spacing: -0.5px;
+            border-left: 12px solid #1565c0;
+            padding-left: 20px;
+            margin-bottom: 20px;
+        }
+
+        .student-info-panel {
+            background: #e3f0fc;
+            border-radius: 28px;
+            padding: 22px 25px;
+            margin-bottom: 25px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px 20px;
+            align-items: center;
+            border: 1px solid #90caf9;
+        }
+
+        .info-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: white;
+            padding: 8px 18px;
+            border-radius: 40px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+            flex: 1 1 auto;
+            min-width: 230px;
+        }
+
+        .info-group label {
+            font-weight: 600;
+            color: #0d47a1;
+            white-space: nowrap;
+        }
+
+        select,
+        input[type="text"] {
+            border: none;
+            background: transparent;
+            font-size: 1rem;
+            padding: 6px 0;
+            outline: none;
+            border-bottom: 2px dotted #64b5f6;
+            font-weight: 500;
+            color: #0b2b4b;
+            width: 100%;
+            min-width: 160px;
+        }
+
+        select {
+            cursor: pointer;
+        }
+
+        select:disabled {
+            cursor: not-allowed;
+            opacity: 0.55;
+        }
+
+        input[readonly] {
+            background-color: transparent;
+            cursor: default;
+        }
+
+        .hint-turma-primeiro {
+            width: 100%;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #0d47a1;
+            background: #eaf3fd;
+            border: 1px dashed #1565c0;
+            border-radius: 20px;
+            padding: 8px 16px;
+        }
+
+        .title-activity {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #0d47a1;
+            margin: 20px 0 15px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            background: linear-gradient(145deg, #e3f0fc, #ffffff);
+            padding: 15px;
+            border-radius: 60px;
+            border: 2px solid #1565c0;
+        }
+
+        .sub {
+            text-align: center;
+            font-size: 1.1rem;
+            color: #1565c0;
+            margin-bottom: 40px;
+            font-style: italic;
+        }
+
+        /* ---------- CARD DA QUESTÃO EM DEGRADÊ AZUL ---------- */
+        .question-block {
+            background: linear-gradient(150deg, #64b5f6 0%, #1976d2 55%, #0d47a1 100%);
+            border-radius: 30px;
+            padding: 25px 25px 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 22px rgba(3, 25, 60, 0.35);
+            border: 1px solid #0d47a1;
+        }
+
+        .question-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .question-icon {
+            font-size: 1.6rem;
+            background: rgba(255, 255, 255, 0.92);
+            width: 55px;
+            min-width: 55px;
+            height: 55px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #0d47a1;
+            font-weight: 800;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+        }
+
+        .question-text-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .question-context {
+            font-size: 1rem;
+            color: #eaf3ff;
+            line-height: 1.5;
+        }
+
+        .question-text {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #ffffff;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+        }
+
+        .habilidade-tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #0d47a1;
+            background: #ffffff;
+            padding: 3px 12px;
+            border-radius: 20px;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .tipo-tag {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: #ffffff;
+            background: #0d47a1;
+            padding: 2px 8px;
+            border-radius: 15px;
+            margin-left: 8px;
+            letter-spacing: 0.3px;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+
+        .tipo-tag.dissertativa {
+            background: #d32f2f;
+        }
+
+        .options {
+            padding-left: 70px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-top: 12px;
+        }
+
+        /* ---------- ALTERNATIVAS COM EFEITO DE ALTO RELEVO ---------- */
+        .option-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: #f4f9ff;
+            padding: 12px 20px;
+            border-radius: 18px;
+            border: none;
+            cursor: pointer;
+            box-shadow:
+                6px 6px 12px rgba(4, 20, 45, 0.35),
+                -5px -5px 12px rgba(255, 255, 255, 0.65);
+            transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.08s ease;
+        }
+
+        .option-item:hover {
+            transform: translateY(-1px);
+        }
+
+        .option-item.selected {
+            background: #1b5e20;
+            transform: translateY(2px);
+            box-shadow:
+                inset 4px 4px 8px rgba(0, 0, 0, 0.45),
+                inset -3px -3px 6px rgba(255, 255, 255, 0.08);
+        }
+
+        .option-item.selected .option-text {
+            color: #ffffff;
+            font-weight: 700;
+        }
+
+        .option-item input[type="radio"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #1b5e20;
+        }
+
+        .option-text {
+            font-size: 1.05rem;
+            color: #0b2b4b;
+        }
+
+        .discursive-box {
+            padding-left: 70px;
+            margin-top: 12px;
+        }
+
+        textarea {
+            width: 100%;
+            border: none;
+            border-radius: 20px;
+            padding: 15px 20px;
+            font-size: 1rem;
+            resize: vertical;
+            background: #f4f9ff;
+            font-family: Arial, sans-serif;
+            box-shadow:
+                6px 6px 12px rgba(4, 20, 45, 0.35),
+                -5px -5px 12px rgba(255, 255, 255, 0.65);
+        }
+
+        textarea:focus {
+            outline: none;
+            background: #eaf3ff;
+        }
+
+        .img-placeholder {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.92);
+            border-radius: 20px;
+            padding: 15px;
+            margin: 10px 0 15px 70px;
+            color: #0d47a1;
+            font-weight: 500;
+            gap: 12px;
+            border: none;
+            text-align: center;
+            flex-direction: column;
+            box-shadow: 0 5px 14px rgba(0, 0, 0, 0.25);
+        }
+
+        .img-placeholder img.zoomable {
+            cursor: zoom-in;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .img-placeholder img.zoomable:hover {
+            transform: scale(1.02);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+        }
+
+        .img-credit {
+            font-size: 0.7rem;
+            color: #5c7a9c;
+            opacity: 0.85;
+        }
+
+        .zoom-hint {
+            font-size: 0.8rem;
+            color: #0d47a1;
+            opacity: 0.75;
+            margin-top: -6px;
+        }
+
+        .lightbox-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            cursor: zoom-out;
+            padding: 30px;
+            animation: fadeInOverlay 0.15s ease;
+        }
+
+        @keyframes fadeInOverlay {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .lightbox-overlay img {
+            max-width: 92vw;
+            max-height: 90vh;
+            border-radius: 14px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+            animation: zoomInImg 0.18s ease;
+            cursor: default;
+            background: #fff;
+        }
+
+        @keyframes zoomInImg {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .lightbox-close {
+            position: fixed;
+            top: 20px;
+            right: 30px;
+            font-size: 2.2rem;
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.15);
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 10000;
+            transition: background 0.15s;
+        }
+
+        .lightbox-close:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .submit-area {
+            text-align: center;
+            margin: 40px 0 10px;
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            border: none;
+            font-size: 1.3rem;
+            font-weight: 700;
+            padding: 12px 25px;
+            border-radius: 40px;
+            cursor: pointer;
+            box-shadow: 0 5px 0 rgba(0, 0, 0, 0.2);
+            transition: 0.07s;
+            border: 2px solid #1565c0;
+            color: white;
+        }
+
+        .btn-submit {
+            background: #0d47a1;
+        }
+
+        .btn-submit:active {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .btn-delete {
+            background: #d32f2f;
+            border-color: #d32f2f;
+            box-shadow: 0 5px 0 rgba(211, 47, 47, 0.3);
+        }
+
+        .btn-delete:active {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 rgba(211, 47, 47, 0.3);
+        }
+
+        .btn-print {
+            background: #1b5e20;
+            border-color: #1b5e20;
+            box-shadow: 0 5px 0 rgba(27, 94, 32, 0.3);
+        }
+
+        .btn-print:active {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 rgba(27, 94, 32, 0.3);
+        }
+
+        .footer-note {
+            margin-top: 25px;
+            color: #3d5a78;
+            text-align: right;
+            font-size: 0.9rem;
+            border-top: 1px dashed #90caf9;
+            padding-top: 15px;
+        }
+
+        .error-message {
+            background: #ffebee;
+            border: 1px solid #ef5350;
+            color: #c62828;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .success-message {
+            background: #e3f0fc;
+            border: 1px solid #1976d2;
+            color: #0d47a1;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            display: none;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+            .container {
+                box-shadow: none;
+            }
+            .submit-area {
+                display: none;
+            }
+            .lightbox-overlay,
+            .lightbox-close {
+                display: none !important;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .student-info-panel {
+                flex-direction: column;
+            }
+            .info-group {
+                width: 100%;
+            }
+            .options,
+            .discursive-box,
+            .img-placeholder {
+                padding-left: 0;
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container" id="app">
+        <div class="school-header">E.E. PROFª WANDA MASCAGNI DE SÁ</div>
+
+        <div class="student-info-panel">
+            <div class="info-group">
+                <label><i class="fas fa-chalkboard"></i> Turma:</label>
+                <select v-model="turmaSelecionada" @change="onTurmaChange">
+                    <option :value="null">-- Selecione a turma --</option>
+                    <option v-for="t in turmas" :key="t.id" :value="t">{{ t.nome }}</option>
+                </select>
+            </div>
+            <div class="info-group">
+                <label><i class="fas fa-user-graduate"></i> Nome:</label>
+                <select v-model="alunoSelecionado" @change="preencherDados" :disabled="!turmaSelecionada">
+                    <option :value="null">{{ turmaSelecionada ? '-- Selecione seu nome --' : 'Selecione a turma primeiro' }}</option>
+                    <option v-for="a in alunosDaTurma" :key="a.num" :value="a">{{ a.nome }}</option>
+                </select>
+            </div>
+            <div class="info-group">
+                <label><i class="fas fa-hashtag"></i> Nº:</label>
+                <input type="text" v-model="numeroAluno" readonly placeholder="automático">
+            </div>
+            <div class="info-group">
+                <label><i class="fas fa-id-card"></i> RA:</label>
+                <input type="text" v-model="raAluno" readonly placeholder="automático">
+            </div>
+            <div class="info-group">
+                <label><i class="fas fa-calendar-day"></i> Data:</label>
+                <input type="text" v-model="dataAtividade" readonly>
+            </div>
+            <div class="hint-turma-primeiro" v-if="!turmaSelecionada">
+                Selecione primeiro a turma e, em seguida, o seu nome na lista.
+            </div>
+        </div>
+
+        <div class="error-message" :class="{ show: mostrarErro }">
+            <strong>❌ Erro:</strong> {{ mensagemErro }}
+        </div>
+
+        <div class="success-message" :class="{ show: mostrarSucesso }">
+            <strong>✅ Sucesso:</strong> {{ mensagemSucesso }}
+        </div>
+
+        <div class="title-activity">ATIVIDADE DE BIOLOGIA <span style="font-size: 1.3rem; background: #e3f0fc; color:#0d47a1; padding: 0 10px; border-radius: 30px;">3º BIMESTRE</span></div>
+        <div class="sub">🧬 Bioética, DNA e RNA, Transcrição, Tradução, CRISPR/Cas9 e Clonagem</div>
+
+        <!-- QUESTÕES -->
+        <div v-for="(q, idx) in questoes" :key="idx" class="question-block">
+            <div class="question-header">
+                <span class="question-icon">{{ idx+1 }}</span>
+                <div class="question-text-wrap">
+                    <div>
+                        <span class="habilidade-tag">{{ q.tema }}</span>
+                        <span class="tipo-tag" :class="{ dissertativa: q.tipo === 'dis' }">
+                            {{ q.tipo === 'obj' ? 'MÚLTIPLA ESCOLHA' : 'DISSERTATIVA' }}
+                        </span>
+                    </div>
+                    <span class="question-context" v-if="q.contexto">{{ q.contexto }}</span>
+                    <span class="question-text">{{ q.pergunta }}</span>
+                </div>
+            </div>
+
+            <div class="img-placeholder" v-if="q.imagem">
+                <img :src="q.imagem" :alt="'Ilustração da questão ' + (idx+1)" class="zoomable"
+                    style="max-width: 100%; max-height: 380px; border-radius: 10px; display: block; margin: 0 auto;"
+                    @click="abrirZoom(q.imagem)">
+                <span class="zoom-hint"><i class="fas fa-magnifying-glass-plus"></i> Clique na imagem para ampliar</span>
+                <span class="img-credit" v-if="q.credito">{{ q.credito }}</span>
+            </div>
+
+            <div v-if="q.tipo === 'obj'" class="options">
+                <label v-for="(alt, i) in q.alternativas" :key="i" class="option-item"
+                    :class="{ selected: respostas[idx].escolha === i }">
+                    <input type="radio" :name="'q'+idx" :value="i" v-model.number="respostas[idx].escolha">
+                    <span class="option-text">{{ alt }}</span>
+                </label>
+            </div>
+
+            <div v-else class="discursive-box">
+                <textarea rows="5" v-model="respostas[idx].texto"
+                    placeholder="Digite sua resposta aqui..."></textarea>
+            </div>
+        </div>
+
+        <div class="submit-area">
+            <button class="btn btn-submit" @click="enviarRespostas" :disabled="enviando">
+                <i class="fas" :class="enviando ? 'fa-spinner fa-spin' : 'fa-cloud-upload-alt'"></i>
+                {{ enviando ? 'ENVIANDO...' : 'ENVIAR RESPOSTAS' }}
+            </button>
+            <button class="btn btn-delete" @click="excluirRespostas" :disabled="enviando">
+                <i class="fas fa-trash-alt"></i> LIMPAR
+            </button>
+            <button class="btn btn-print" onclick="window.print()">
+                <i class="fas fa-print"></i> IMPRIMIR
+            </button>
+        </div>
+        <div class="footer-note">
+            <i class="fas fa-database"></i> Respostas serão armazenadas na planilha "Biologia 2ª Série C – 3º Bimestre" do Google Sheets
+        </div>
+
+        <!-- LIGHTBOX / ZOOM DE IMAGEM -->
+        <div class="lightbox-overlay" v-if="imagemZoom" @click="fecharZoom">
+            <div class="lightbox-close" @click.stop="fecharZoom"><i class="fas fa-xmark"></i></div>
+            <img :src="imagemZoom" @click.stop alt="Imagem ampliada">
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/vue@2/dist/vue.js"></script>
+    <script>
+        (function () {
+            // ---------- DADOS DAS TURMAS E ALUNOS ----------
+            // Para adicionar outra turma, basta duplicar o objeto abaixo com um novo "id",
+            // "nome" e a lista de "alunos" (num, nome, ra).
+            const turmas = [
+                {
+                    id: '2C',
+                    nome: '2ª Série C',
+                    alunos: [
+                        { num: 1, nome: 'ANA CLARA FERNANDES DA SILVA', ra: '112733688-5' },
+                        { num: 2, nome: 'BARBARA VITÓRIA SANTOS SOUZA', ra: '112229643-5' },
+                        { num: 3, nome: 'GABRIEL FREITAS DE BARROS', ra: '112226824-5' },
+                        { num: 4, nome: 'GUILHERME XAVIER DE MACÊDO', ra: '114147486-4' },
+                        { num: 5, nome: 'JAQUELINE LEMOS CUNHA DE AMORIM', ra: '115107760-4' },
+                        { num: 6, nome: 'JEFFERSON DAVID BARBOZA ELIAS', ra: '113205245-2' },
+                        { num: 7, nome: 'KAIQUE SORACE MOTA SILVA', ra: '113153420-7' },
+                        { num: 8, nome: 'LUANA DA SILVA ROCHA DOS SANTOS', ra: '113211690-9' },
+                        { num: 9, nome: 'LUIZA AVELA ORTEGA', ra: '112228678-8' },
+                        { num: 10, nome: 'MIRELA DE OLIVEIRA MARTINS', ra: '112221629-4' },
+                        { num: 11, nome: 'ALICIA KEMILLY SULINO REIS', ra: '110496463-6' },
+                        { num: 12, nome: 'MARIAH EDUARDA PEDROSO MARTINS', ra: '112216902-4' },
+                        { num: 13, nome: 'HELIO HENRIQUE LAMBERT VIEIRA', ra: '114162451-5' },
+                        { num: 14, nome: 'PEDRO HENRIQUE VITORINO TOMAZ DOS SANTOS', ra: '113206613-X' },
+                        { num: 15, nome: 'MARCOS VINICIUS DE SOUZA ALVES', ra: '114239845-6' },
+                        { num: 16, nome: 'GUILHERME FAGUNDES DE ARAUJO', ra: '111895869-X' },
+                        { num: 17, nome: 'LARA BARROS DA SILVA', ra: '111931694-7' },
+                        { num: 19, nome: 'MATHEUS FELIPE SILVA SOUZA', ra: '111717661-7' },
+                        { num: 20, nome: 'PEDRO HENRIQUE CORDEIRO MACEDO', ra: '116598301-1' },
+                        { num: 22, nome: 'ANA BEATRIZ OLIVEIRA ALVES', ra: '115107050-6' },
+                        { num: 23, nome: 'ARTHUR RIBEIRO SOARES LUZ', ra: '115556623-3' },
+                        { num: 24, nome: 'SAMUEL RIBEIRO SOARES LUZ', ra: '115556771-7' },
+                        { num: 25, nome: 'PEDRO HENRIQUE BARRETO REGIS', ra: '112212951-8' },
+                        { num: 27, nome: 'ANDRÉ RICARDO BUENO EMILIO FILHO', ra: '114145951-6' },
+                        { num: 28, nome: 'GIOVANNA SOUZA DE ALBUQUERQUE', ra: '115546312-2' },
+                        { num: 29, nome: 'PABLO VINICIUS SILVA DE LIMA', ra: '113208199-3' },
+                        { num: 30, nome: 'DESIREE RODRIGUES DE AMORIM', ra: '112117613-6' },
+                        { num: 31, nome: 'MARIANA LOPES GRAÇA', ra: '112025243-X' },
+                        { num: 32, nome: 'VITOR DORICE DOS SANTOS', ra: '114157198-5' },
+                        { num: 33, nome: 'INARA BEZERRA DA SILVA', ra: '110498121-X' },
+                        { num: 34, nome: 'ASHELEY DE PAULA PEREIRA GARCIA', ra: '112216890-1' },
+                        { num: 36, nome: 'LAIS MIKAELLY ROCHA SILVA', ra: '114156896-2' },
+                        { num: 37, nome: 'YASMIN VITORIA SIQUEIRA FERNANDES', ra: '112228037-3' },
+                        { num: 38, nome: 'PEDRO PAULO DE SOUZA NEVES', ra: '111931821-X' },
+                        { num: 39, nome: 'ISABELLA DE SOUZA BARROS', ra: '114727075-2' },
+                        { num: 40, nome: 'MARIA EDUARDA CHAGAS GONÇALVES', ra: '112216421-X' },
+                        { num: 41, nome: 'CARLOS EDUARDO DE FREITAS PINHEIRO LOPES', ra: '113358030-0' },
+                        { num: 42, nome: 'LUCAS PERES DE SOUZA', ra: '111126924-5' },
+                        { num: 43, nome: 'ERIK TAVARES AUGUSTO', ra: '110062207-X' },
+                        { num: 44, nome: 'DAVÍ ALMEIDA LIMA', ra: '113204173-9' }
+                    ]
+                }
+            ];
+
+            // ---------- QUESTÕES (Aulas 1 a 6 · 3º Bimestre · Guia do Currículo Priorizado) ----------
+            const questoes = [
+                // Aula 1 — Células HeLa / Bioética em Biotecnologia (AE6 · EM13CNT304)
+                {
+                    tema: 'Bioética e Biotecnologia · Aula 1',
+                    tipo: 'obj',
+                    contexto: 'As células HeLa foram obtidas em 1951 a partir de um tumor cervical, sem o conhecimento ou consentimento da paciente, e se tornaram a primeira linhagem de células humanas imortalizada, usada até hoje em pesquisas científicas.',
+                    pergunta: 'O caso das células HeLa é utilizado no ensino de Biologia principalmente para discutir:',
+                    imagem: 'https://commons.wikimedia.org/wiki/Special:FilePath/HeLa-I.jpg?width=700',
+                    credito: 'Imagem: NIH / Wikimedia Commons (Domínio Público)',
+                    alternativas: [
+                        'A ausência de aplicações práticas da biotecnologia na medicina',
+                        'Os limites éticos e legais envolvidos na obtenção e no uso de material biológico humano em pesquisas científicas',
+                        'A impossibilidade de se cultivar células humanas fora do organismo',
+                        'A substituição total dos testes em animais por testes exclusivamente em células HeLa'
+                    ],
+                    correta: 1
+                },
+                // Aula 2 — DNA e RNA (AE7 · EM13CNT304)
+                {
+                    tema: 'DNA e RNA · Aula 2',
+                    tipo: 'obj',
+                    contexto: 'DNA e RNA são ácidos nucleicos formados por nucleotídeos, mas apresentam diferenças estruturais importantes, relacionadas às funções que cada um exerce na célula.',
+                    pergunta: 'Uma diferença estrutural correta entre o DNA e o RNA é:',
+                    imagem: 'https://commons.wikimedia.org/wiki/Special:FilePath/DNA_Structure%2BKey%2BLabelled.png?width=700',
+                    credito: 'Imagem: Wikimedia Commons (CC BY-SA 3.0)',
+                    alternativas: [
+                        'O DNA é formado por uma única fita, enquanto o RNA é sempre uma dupla-fita',
+                        'O DNA apresenta a base nitrogenada uracila, enquanto o RNA apresenta timina',
+                        'O DNA é geralmente uma dupla-fita e contém timina, enquanto o RNA é geralmente uma fita simples e contém uracila',
+                        'O açúcar constituinte do DNA é a ribose, e o do RNA é a desoxirribose'
+                    ],
+                    correta: 2
+                },
+                // Aula 2 — Replicação do DNA
+                {
+                    tema: 'Replicação do DNA · Aula 2',
+                    tipo: 'obj',
+                    contexto: 'A replicação do DNA é o processo pelo qual a molécula se duplica antes da divisão celular, garantindo que cada célula-filha receba uma cópia completa e fiel do material genético.',
+                    pergunta: 'A replicação do DNA é chamada de "semiconservativa" porque:',
+                    imagem: 'https://commons.wikimedia.org/wiki/Special:FilePath/DNA_replication_pt.svg?width=700',
+                    credito: 'Imagem: Wikimedia Commons (domínio público)',
+                    alternativas: [
+                        'Cada nova molécula de DNA formada é composta por uma fita antiga (molde) e uma fita recém-sintetizada',
+                        'Apenas metade do genoma da célula é replicada a cada divisão celular',
+                        'As duas fitas originais permanecem sempre juntas em uma única molécula nova',
+                        'A enzima DNA polimerase substitui totalmente as fitas antigas por fitas de RNA'
+                    ],
+                    correta: 0
+                },
+                // Aula 3 — Transcrição
+                {
+                    tema: 'Transcrição · Aula 3',
+                    tipo: 'obj',
+                    contexto: 'A transcrição é a etapa da expressão gênica em que a informação contida no DNA é copiada para uma molécula de RNA mensageiro (RNAm), no núcleo da célula eucariótica.',
+                    pergunta: 'Durante a transcrição, a enzima responsável por sintetizar a molécula de RNA a partir do molde de DNA é a(o):',
+                    imagem: 'https://commons.wikimedia.org/wiki/Special:FilePath/DNA_transcription.svg?width=700',
+                    credito: 'Imagem: Wikimedia Commons (domínio público)',
+                    alternativas: [
+                        'DNA polimerase',
+                        'RNA polimerase',
+                        'Helicase',
+                        'DNA ligase'
+                    ],
+                    correta: 1
+                },
+                // Aula 4 — Tradução
+                {
+                    tema: 'Tradução · Aula 4',
+                    tipo: 'obj',
+                    contexto: 'Na tradução, o RNA mensageiro é decodificado pelos ribossomos com o auxílio do RNA transportador (RNAt), permitindo a síntese de uma cadeia de aminoácidos: a proteína.',
+                    pergunta: 'Na tradução, cada trinca de bases do RNAm (códon) corresponde a:',
+                    imagem: 'https://commons.wikimedia.org/wiki/Special:FilePath/Ribosome_mRNA_translation_en.svg?width=700',
+                    credito: 'Imagem: Wikimedia Commons (domínio público)',
+                    alternativas: [
+                        'Um nucleotídeo isolado do DNA original',
+                        'Um aminoácido específico a ser incorporado à proteína em formação',
+                        'Uma molécula inteira de RNA ribossômico',
+                        'Um gene completo do genoma'
+                    ],
+                    correta: 1
+                },
+                // Aula 5 — CRISPR/Cas9
+                {
+                    tema: 'Engenharia Genética: CRISPR/Cas9 · Aula 5',
+                    tipo: 'obj',
+                    contexto: 'A tecnologia CRISPR/Cas9 revolucionou a engenharia genética por permitir a edição precisa do DNA de organismos vivos, com aplicações que vão da agricultura à medicina.',
+                    pergunta: 'Na tecnologia CRISPR/Cas9, a função da proteína Cas9 é:',
+                    imagem: 'https://commons.wikimedia.org/wiki/Special:FilePath/CRISPR_Cas9.png?width=700',
+                    credito: 'Imagem: Wikimedia Commons (CC BY 4.0)',
+                    alternativas: [
+                        'Armazenar a informação genética que será editada',
+                        'Atuar como uma "tesoura molecular", cortando o DNA em um local específico, guiada por um RNA guia',
+                        'Traduzir o RNA mensageiro em proteína dentro do ribossomo',
+                        'Substituir a função da RNA polimerase durante a transcrição'
+                    ],
+                    correta: 1
+                },
+                // Aula 6 — Clonagem
+                {
+                    tema: 'Clonagem · Aula 6',
+                    tipo: 'obj',
+                    contexto: 'A técnica de transferência nuclear de célula somática (a mesma usada para gerar a ovelha Dolly) pode ter finalidades diferentes, o que gera importantes debates éticos na sociedade.',
+                    pergunta: 'A principal diferença entre clonagem reprodutiva e clonagem terapêutica é que:',
+                    imagem: 'https://commons.wikimedia.org/wiki/Special:FilePath/Cloning_diagram_english.svg?width=700',
+                    credito: 'Imagem: Wikimedia Commons (domínio público)',
+                    alternativas: [
+                        'A clonagem reprodutiva visa gerar um organismo completo geneticamente idêntico ao doador, enquanto a terapêutica visa produzir células para fins médicos',
+                        'A clonagem terapêutica é proibida em todos os países, enquanto a reprodutiva é livremente praticada em humanos',
+                        'A clonagem reprodutiva não utiliza qualquer técnica de transferência nuclear',
+                        'A clonagem terapêutica sempre resulta no nascimento de um novo indivíduo'
+                    ],
+                    correta: 0
+                },
+                // Dissertativa — Aula 1 (Bioética / Células HeLa)
+                {
+                    tema: 'Bioética e Células HeLa · Aula 1',
+                    tipo: 'dis',
+                    contexto: 'Até hoje se discute se a família de Henrietta Lacks deveria ter recebido reconhecimento ou algum benefício pelo uso científico e comercial das células HeLa ao longo de mais de 70 anos.',
+                    pergunta: 'Considerando os princípios da Bioética, explique por que a obtenção das células HeLa sem consentimento é considerada um caso controverso, e proponha pelo menos duas diretrizes éticas que devem orientar pesquisas com material biológico humano atualmente.',
+                    imagem: 'https://commons.wikimedia.org/wiki/Special:FilePath/HeLa-V.jpg?width=700',
+                    credito: 'Imagem: Wikimedia Commons (Domínio Público)'
+                },
+                // Dissertativa — Aulas 3-4 (Transcrição e Tradução)
+                {
+                    tema: 'Transcrição e Tradução · Aulas 3 e 4',
+                    tipo: 'dis',
+                    contexto: 'O fluxo da informação genética na célula segue, de modo geral, a sequência DNA → RNA → Proteína, conhecida como dogma central da biologia molecular.',
+                    pergunta: 'Explique, com suas palavras, as etapas de transcrição e tradução, indicando em qual parte da célula eucariótica ocorre cada uma delas e qual é o papel do RNAm e do RNAt nesse processo.',
+                    imagem: 'https://commons.wikimedia.org/wiki/Special:FilePath/Central_dogma_of_molecular_biology.svg?width=700',
+                    credito: 'Imagem: Wikimedia Commons (CC BY-SA 3.0)'
+                },
+                // Dissertativa — Aulas 5-6 (CRISPR/Cas9 e Clonagem)
+                {
+                    tema: 'CRISPR/Cas9 e Clonagem · Aulas 5 e 6',
+                    tipo: 'dis',
+                    contexto: 'Tanto a edição genética por CRISPR/Cas9 quanto as técnicas de clonagem levantam discussões sobre até que ponto a ciência deve interferir no material genético dos seres vivos, incluindo os seres humanos.',
+                    pergunta: 'Discuta, com base em argumentos éticos, legais e sociais, os possíveis benefícios e riscos do uso da tecnologia CRISPR/Cas9 e da clonagem em seres humanos. Cite pelo menos um benefício e um risco para cada uma dessas tecnologias.',
+                    imagem: 'https://commons.wikimedia.org/wiki/Special:FilePath/CRISPR-Cas.svg?width=700',
+                    credito: 'Imagem: Wikimedia Commons (CC BY-SA 4.0)'
+                }
+            ];
+
+            // ---------- VUE APP ----------
+            new Vue({
+                el: '#app',
+                data: {
+                    turmas: turmas,
+                    turmaSelecionada: null,
+                    alunoSelecionado: null,
+                    numeroAluno: '',
+                    raAluno: '',
+                    dataAtividade: '',
+                    questoes: questoes,
+                    enviando: false,
+                    mostrarErro: false,
+                    mostrarSucesso: false,
+                    mensagemErro: '',
+                    mensagemSucesso: '',
+                    // Depois de publicar o Apps Script como app da Web, cole aqui a URL /exec
+                    webAppUrl: 'COLE_AQUI_A_URL_DO_APPS_SCRIPT',
+                    imagemZoom: null,
+                    respostas: questoes.map(q => {
+                        if (q.tipo === 'obj') {
+                            return { tipo: 'obj', escolha: null };
+                        } else {
+                            return { tipo: 'dis', texto: '' };
+                        }
+                    })
+                },
+                computed: {
+                    alunosDaTurma() {
+                        return this.turmaSelecionada ? this.turmaSelecionada.alunos : [];
+                    }
+                },
+                mounted() {
+                    this.dataAtividade = new Date().toLocaleDateString('pt-BR');
+
+                    document.addEventListener('keydown', (e) => {
+                        if (e.key === 'Escape') this.fecharZoom();
+                    });
+
+                    const saved = localStorage.getItem('respostas_biologia_2c_3bim');
+                    if (saved) {
+                        try {
+                            const parsed = JSON.parse(saved);
+                            const turmaSalva = turmas.find(t => t.id === parsed.turmaId) || null;
+                            this.turmaSelecionada = turmaSalva;
+                            if (turmaSalva) {
+                                this.alunoSelecionado = turmaSalva.alunos.find(a => a.num === parsed.alunoNum) || null;
+                                if (this.alunoSelecionado) {
+                                    this.numeroAluno = this.alunoSelecionado.num;
+                                    this.raAluno = this.alunoSelecionado.ra;
+                                }
+                            }
+                            if (parsed.respostas) {
+                                parsed.respostas.forEach((r, i) => {
+                                    if (this.respostas[i]) {
+                                        this.respostas[i].escolha = r.escolha;
+                                        this.respostas[i].texto = r.texto;
+                                    }
+                                });
+                            }
+                        } catch (e) {
+                            console.error('Erro ao carregar cache local', e);
+                        }
+                    }
+                },
+                watch: {
+                    respostas: {
+                        deep: true,
+                        handler() {
+                            this.salvarContextoLocal();
+                        }
+                    }
+                },
+                methods: {
+                    onTurmaChange() {
+                        this.alunoSelecionado = null;
+                        this.numeroAluno = '';
+                        this.raAluno = '';
+                        this.salvarContextoLocal();
+                    },
+                    abrirZoom(url) {
+                        this.imagemZoom = url;
+                    },
+                    fecharZoom() {
+                        this.imagemZoom = null;
+                    },
+                    salvarContextoLocal() {
+                        const data = {
+                            turmaId: this.turmaSelecionada ? this.turmaSelecionada.id : null,
+                            alunoNum: this.alunoSelecionado ? this.alunoSelecionado.num : null,
+                            respostas: this.respostas
+                        };
+                        localStorage.setItem('respostas_biologia_2c_3bim', JSON.stringify(data));
+                    },
+                    preencherDados() {
+                        if (this.alunoSelecionado) {
+                            this.numeroAluno = this.alunoSelecionado.num;
+                            this.raAluno = this.alunoSelecionado.ra;
+                        } else {
+                            this.numeroAluno = '';
+                            this.raAluno = '';
+                        }
+                        this.salvarContextoLocal();
+                    },
+                    mostrarMensagem(tipo, mensagem, duracao = 5000) {
+                        if (tipo === 'erro') {
+                            this.mensagemErro = mensagem;
+                            this.mostrarErro = true;
+                            setTimeout(() => { this.mostrarErro = false; }, duracao);
+                        } else if (tipo === 'sucesso') {
+                            this.mensagemSucesso = mensagem;
+                            this.mostrarSucesso = true;
+                            setTimeout(() => { this.mostrarSucesso = false; }, duracao);
+                        }
+                    },
+                    enviarRespostas() {
+                        if (!this.turmaSelecionada) {
+                            this.mostrarMensagem('erro', 'Por favor, selecione a turma antes de enviar!');
+                            return;
+                        }
+                        if (!this.alunoSelecionado) {
+                            this.mostrarMensagem('erro', 'Por favor, selecione seu nome antes de enviar!');
+                            return;
+                        }
+                        const naoRespondidas = this.respostas.some(r =>
+                            (r.tipo === 'obj' && r.escolha === null) ||
+                            (r.tipo === 'dis' && !r.texto.trim())
+                        );
+                        if (naoRespondidas) {
+                            this.mostrarMensagem('erro', 'Existem questões não respondidas. Revise a atividade antes de enviar.');
+                            return;
+                        }
+                        if (!this.webAppUrl || this.webAppUrl.includes('COLE_AQUI')) {
+                            this.mostrarMensagem('erro', 'URL do Google Apps Script não configurada. Peça ao professor para ativar o formulário.');
+                            return;
+                        }
+
+                        this.enviando = true;
+
+                        const LETRAS = ['A', 'B', 'C', 'D', 'E', 'F'];
+
+                        const payload = {
+                            timestamp: new Date().toLocaleString('pt-BR'),
+                            data: this.dataAtividade,
+                            turma: this.turmaSelecionada.nome,
+                            numero: this.alunoSelecionado.num,
+                            aluno: this.alunoSelecionado.nome,
+                            ra: this.alunoSelecionado.ra,
+                            respostas: this.respostas.map((r, idx) => {
+                                if (r.tipo === 'obj') {
+                                    return {
+                                        questao: idx + 1,
+                                        tipo: 'MC',
+                                        letra: r.escolha !== null ? LETRAS[r.escolha] : '',
+                                        resposta: r.escolha !== null ? this.questoes[idx].alternativas[r.escolha] : '(não respondida)'
+                                    };
+                                } else {
+                                    return {
+                                        questao: idx + 1,
+                                        tipo: 'DIS',
+                                        resposta: r.texto || '(em branco)'
+                                    };
+                                }
+                            })
+                        };
+
+                        console.log('📦 Enviando:', JSON.stringify(payload, null, 2));
+
+                        fetch(this.webAppUrl, {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'text/plain;charset=utf-8'
+                            },
+                            body: JSON.stringify(payload)
+                        })
+                            .then(response => {
+                                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                                return response.json();
+                            })
+                            .then(data => {
+                                if (data.status === 'success') {
+                                    this.mostrarMensagem('sucesso', `✅ Respostas de ${this.alunoSelecionado.nome} foram registradas com sucesso!`, 6000);
+                                    setTimeout(() => this.excluirRespostasSilencioso(), 2000);
+                                } else {
+                                    this.mostrarMensagem('erro', `⚠️ ${data.message || 'Erro ao processar'}`, 6000);
+                                }
+                            })
+                            .catch(err => {
+                                this.mostrarMensagem('erro', `❌ Erro: ${err.message}. Verifique a URL do Apps Script.`, 7000);
+                            })
+                            .finally(() => {
+                                this.enviando = false;
+                            });
+                    },
+                    excluirRespostas() {
+                        if (confirm('Tem certeza que deseja limpar todas as respostas?')) {
+                            this.excluirRespostasSilencioso();
+                            this.mostrarMensagem('sucesso', '✅ Todas as respostas foram limpas!', 3000);
+                        }
+                    },
+                    excluirRespostasSilencioso() {
+                        this.respostas = this.questoes.map(q => {
+                            if (q.tipo === 'obj') {
+                                return { tipo: 'obj', escolha: null };
+                            } else {
+                                return { tipo: 'dis', texto: '' };
+                            }
+                        });
+                        localStorage.removeItem('respostas_biologia_2c_3bim');
+                    }
+                }
+            });
+        })();
+    </script>
+</body>
+
+</html>
